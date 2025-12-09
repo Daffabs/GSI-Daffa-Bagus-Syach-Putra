@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSI-Daffa Bagus Syach Putra</title>
+    <style>
+      input {
+        padding: 0.25rem;
+        width: calc(100% - 0.5rem);
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="margin-bottom: 10px">
+      <label for="input">Input</label>
+      <input type="text" id="input" />
+    </div>
+    <div style="margin-bottom: 10px">
+      <label for="answer1">Soal 1</label>
+      <input type="text" id="answer1" readonly />
+    </div>
+    <div style="margin-bottom: 10px">
+      <label for="answer2">Soal 2</label>
+      <input type="text" id="answer2" readonly />
+    </div>
+    <div style="margin-bottom: 10px">
+      <label for="answer3">Soal 3</label>
+      <input type="text" id="answer3" readonly />
+    </div>
+    <div style="margin-bottom: 10px">
+      <label for="answer4">Soal 4</label>
+      <input type="text" id="answer4" readonly />
+    </div>
+    <div style="margin-bottom: 10px">
+      <label for="answer5">Soal 5</label>
+      <input type="text" id="answer5" readonly />
+    </div>
+
+    <script>
+      const dict = {
+        A: 0,
+        B: 1,
+        C: 1,
+        D: 1,
+        E: 2,
+        F: 3,
+        G: 3,
+        H: 3,
+        I: 4,
+        J: 5,
+        K: 5,
+        L: 5,
+        M: 5,
+        N: 5,
+        O: 6,
+        P: 7,
+        Q: 7,
+        R: 7,
+        S: 7,
+        T: 7,
+        U: 8,
+        V: 9,
+        W: 9,
+        X: 9,
+        Y: 9,
+        Z: 9,
+
+        a: 9,
+        b: 8,
+        c: 8,
+        d: 8,
+        e: 7,
+        f: 6,
+        g: 6,
+        h: 6,
+        i: 5,
+        j: 4,
+        k: 4,
+        l: 4,
+        m: 4,
+        n: 4,
+        o: 3,
+        p: 2,
+        q: 2,
+        r: 2,
+        s: 2,
+        t: 2,
+        u: 1,
+        v: 0,
+        w: 0,
+        x: 0,
+        y: 0,
+        z: 0,
+        " ": 0,
+      };
+
+      const input = document.getElementById("input");
+      const jawaban1 = document.getElementById("answer1");
+      const jawaban2 = document.getElementById("answer2");
+      const jawaban3 = document.getElementById("answer3");
+      const jawaban4 = document.getElementById("answer4");
+      const jawaban5 = document.getElementById("answer5");
+
+      input.addEventListener("keyup", start);
+
+      function start() {
+        // =====================NOMOR 1======================== //
+        let word = input.value;
+        let answer = "";
+
+        for (let i = 0; i < word.length; i++) {
+          answer += dict[word[i]] + " ";
+        }
+        jawaban1.value = answer;
+
+        // =====================NOMOR 2======================== //
+
+        let answer2 = 0;
+        for (let i = 0; i < word.length; i++) {
+          let currentLetter = dict[word[i]];
+          if (i % 2 || i == 0) {
+            answer2 -= currentLetter;
+          } else {
+            answer2 += currentLetter;
+          }
+        }
+        answer2 = answer2 * -1;
+        jawaban2.value = answer2;
+
+        // =====================NOMOR 3======================== //
+
+        // Kalau negatif:
+        if (answer2 < 0) {
+          answer2 = answer2 * -1;
+        }
+        let tempAnswer3 = answer2;
+        let pengurangan = 0;
+        let dataPengurangan = [];
+        for (let i = 0; i < answer2; i++) {
+          if (tempAnswer3 > 0) {
+            tempAnswer3 -= pengurangan;
+            dataPengurangan.push(pengurangan);
+            pengurangan++;
+            if (tempAnswer3 < pengurangan) {
+              pengurangan = 0;
+            }
+          }
+        }
+
+        let answer3 = "";
+        dataPengurangan.forEach((value) => {
+          for (let key in dict) {
+            if (dict.hasOwnProperty(key)) {
+              if (dict[key] == value) {
+                answer3 += key + " ";
+                break;
+              }
+            }
+          }
+        });
+        jawaban3.value = answer3;
+
+        // =====================NOMOR 4======================== //
+
+        let angka3 = [];
+        answer3.split(" ").forEach((h) => {
+          if (h.trim() !== "") {
+            if (dict.hasOwnProperty(h)) {
+              angka3.push(dict[h]);
+            } else {
+              angka3.push(0);
+            }
+          }
+        });
+
+        let angka4 = angka3.slice();
+        if (angka4.length >= 2) {
+          const n = angka4.length;
+          angka4[n - 2] = (angka4[n - 2] + 1) % 10;
+          angka4[n - 1] = (angka4[n - 1] + 1) % 10;
+        }
+
+        let answer4 = "";
+        angka4.forEach((v) => {
+          for (let key in dict) {
+            if (dict.hasOwnProperty(key) && key === key.toUpperCase() && dict[key] === v) {
+              answer4 += key + " ";
+              break;
+            }
+          }
+        });
+
+        jawaban4.value = answer4.trim();
+
+        // =====================NOMOR 5======================== //
+
+        let huruf4 = answer4
+          .trim()
+          .split(" ")
+          .filter((x) => x !== "");
+
+        const vokal = ["A", "E", "I", "O", "U"];
+
+        let huruf5 = huruf4.map((h) => {
+          if (vokal.includes(h)) {
+            return String.fromCharCode(h.charCodeAt(0) + 1);
+          }
+          return h;
+        });
+
+        let angka5 = huruf5.map((h) => dict[h]);
+
+        jawaban5.value = angka5.join(" ");
+      }
+    </script>
+  </body>
+</html>
